@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf8"><meta name="robots" content="noindex"><title>游於藝美術館</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="museum.css">
+<script defer src="app.js"></script>
+<script type="module" src="museum.js"></script>
+</head>
+<body class="in-museum">
+<header class="topbar"><a class="brand" href="./"><span class="brandmark">✳</span><span>Art Gallery<small>游於藝美術館</small></span></a></header>
+<section id="museum" class="page" aria-label="游於藝美術館">
+ <canvas id="museumCanvas" tabindex="0" role="application" aria-label="3D 展廳。上下鍵走動，A、D 鍵或左右拖曳轉視角，左右鍵看左邊或右邊那一幅；靠近後左右鍵換隔壁、上下鍵換上下排，Esc 或點地板回到展廳。"></canvas>
+ <div id="mScreen" class="m-screen" hidden></div>
+ <div class="m-wash"></div>
+ <div class="m-arrows"><button id="mPrev" aria-label="左邊那一幅" title="左邊那一幅"><svg viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button id="mNext" aria-label="右邊那一幅" title="右邊那一幅"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><button id="mTurn" aria-label="原地向右轉" title="原地向右轉"><svg viewBox="0 0 20 20"><path d="M4 12a6.5 6.5 0 1 1 3 4.6M16.8 4.5v4h-4"/></svg></button></div>
+ <div id="mCaption" class="m-caption"><p id="mKicker" class="m-kicker"></p><h1 id="mTitle" aria-live="polite">走進名畫，<br>遇見同學<wbr>的創作。</h1><div id="mActions" class="m-actions"><button id="mStart" class="primary">走進展廳</button></div><label class="m-jump"><span>前往</span><select id="mRooms" aria-label="前往展廳"></select></label></div>
+ <div class="m-side"><p class="m-hint">左右拖曳轉視角<br>滾動或上下拖曳走動<br>點一幅畫，靠近看</p><svg id="mPlan" class="m-plan" role="group" aria-label="平面圖，點選展廳前往"></svg></div>
+ <div id="mPlacard" class="m-placard" role="region" aria-label="作品說明"></div>
+ <div id="mVeil" class="m-veil">正在布展…</div>
+</section>
+<dialog id="detailDialog" aria-label="放大看"><button class="close" data-close aria-label="關閉">×</button><div id="detailContent"></div></dialog>
+</body></html>
